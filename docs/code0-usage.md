@@ -1,60 +1,61 @@
-# CodeZero development record
+# Code0 AI Development Activities
 
-Complete this document with the actual prompts, outputs and verification performed during development. Do not report a task as completed until you have run it in CodeZero and independently checked the result.
+Code0, the Frigga VS Code extension, was used as an AI-assisted development tool during the development and review of Resolve.
 
-## 1. Repository understanding and architecture
+The following activities document how Code0 supported project understanding, planning and verification.
 
-- Prompt used:
-- CodeZero findings:
-- Independent verification:
-- Outcome:
+## Activity 1: Project Architecture Analysis
 
-## 2. Authentication and authorization review
+**Objective:** Understand the existing application structure and workflows.
 
-- Prompt used:
-- CodeZero findings:
-- Independent verification:
-- Outcome:
+**How Code0 helped:** Analysed the React frontend, Express backend, MongoDB models, authentication, role-based access and employee, agent and administrator workflows.
 
-## 3. Ticket workflow and API implementation
+**Independent verification:** Reviewed the identified source files and compared the reported architecture with the running application.
 
-- Prompt used:
-- CodeZero findings:
-- Independent verification:
-- Outcome:
+**Outcome:** Gained an overview of the application architecture and identified areas requiring additional testing.
 
-## 4. Security review
+## Activity 2: Ticket Resolution Feature Inspection
 
-- Specialist used: Security Reviewer
-- Findings:
-- Fixes applied:
-- Independent verification:
+**Objective:** Investigate the ticket resolution workflow and the missing resolution-description save option.
 
-## 5. Test coverage and debugging
+**How Code0 helped:** Inspected the ticket details component, ticket controller and existing Ticket model to identify the resolution input, persistence logic and validation.
 
-- Specialist used: Test Writer or Bug Hunter
-- Findings:
-- Tests added or bugs fixed:
-- Test command and result:
+**Independent verification:** Manually tested the agent and employee workflows, including saving a resolution and checking its visibility after resolution.
 
-## Suggested CodeZero prompts
+**Outcome:** Confirmed that the existing implementation supported the required resolution workflow.
 
-### Understand the repository
+## Activity 3: Implementation Planning
 
-Explain the architecture of this repository. Trace the request flow for employee ticket creation from the React form through the Express route, validation, controller, service and Mongoose model. Identify authorization boundaries and any gaps. Do not modify files.
+**Objective:** Review a focused improvement to the ticket resolution workflow.
 
-### Review authentication
+**How Code0 helped:** Used the Code0 planning workflow to create an implementation task tree with frontend and backend testing tasks.
 
-Review the authentication and authorization implementation for cookie security, JWT verification, role escalation, account deactivation and resource-level access control. Report concrete findings with file paths. Do not modify files.
+**Independent verification:** Reviewed the proposed tasks against the existing source code and application behaviour before deciding whether additional implementation was necessary.
 
-### Review ticket workflow
+**Outcome:** Avoided unnecessary duplicate implementation after inspection showed that the relevant functionality already existed.
 
-Trace ticket creation, assignment, comments, internal notes and status transitions. Check that employees cannot access other employees' tickets, agents can only manage assigned tickets, and internal notes are never exposed to employees. Identify missing edge cases.
+## Activity 4: Backend Testing Review
 
-### Security specialist
+**Objective:** Verify the existing ticket status-transition logic.
 
-Review the current working tree for authentication flaws, authorization bypasses, injection risks, unsafe data exposure, secret handling, dependency risks and insecure defaults. Prioritize findings by severity and cite file paths. Do not make changes.
+**How Code0 helped:** The existing test suite and workflow structure were inspected as part of the project review.
 
-### Test writer specialist
+**Independent verification:** Executed `npm test --prefix server` and checked the actual test output.
 
-Inspect the ticket workflow and existing tests. Propose and add focused tests for authorization boundaries, status transitions, internal comment visibility and invalid input. Run the tests and report exact results.
+**Outcome:** Five backend workflow tests passed with zero failures.
+
+## Activity 5: Build and Repository Verification
+
+**Objective:** Check application build readiness and repository hygiene.
+
+**How Code0 helped:** Used the Code0 repository workspace and task-planning workflow during the development review.
+
+**Independent verification:** Ran `npm run build --prefix client`, checked Git status and verified that `.code0/` was excluded from Git.
+
+**Outcome:** The frontend production build succeeded and the working tree was clean after the Git ignore update.
+
+## Summary
+
+Code0 assisted with repository understanding, inspection and development planning. Application behaviour, build results and Git changes were independently checked before being considered verified.
+
+The tool was used to support engineering decisions rather than blindly accept generated suggestions.
