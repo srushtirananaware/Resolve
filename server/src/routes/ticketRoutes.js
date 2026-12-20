@@ -1,0 +1,6 @@
+import { Router } from 'express';
+import { addComment,assignTicket,createTicket,deleteTicket,getTicket,listActivity,listComments,listTickets,updateStatus,updateTicket } from '../controllers/ticketController.js';
+import { authorize,protect } from '../middleware/authMiddleware.js';
+import { validate } from '../middleware/validateMiddleware.js';
+import { commentRules,createTicketRules,listRules,priorityRules,statusRules } from '../validators/ticketValidators.js';
+const router=Router();router.use(protect);router.route('/').get(listRules,validate,listTickets).post(authorize('employee'),createTicketRules,validate,createTicket);router.get('/:id/comments',listComments);router.post('/:id/comments',commentRules,validate,addComment);router.get('/:id/activity',listActivity);router.patch('/:id/assign',authorize('admin'),assignTicket);router.patch('/:id/status',statusRules,validate,updateStatus);router.patch('/:id/priority',authorize('agent','admin'),priorityRules,validate,updateTicket);router.route('/:id').get(getTicket).patch(updateTicket).delete(authorize('admin'),deleteTicket);export default router;

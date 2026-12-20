@@ -1,0 +1,11 @@
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Activity, BarChart3, CircleHelp, ClipboardList, LayoutDashboard, LogOut, Plus, Settings, ShieldCheck, Users, Wrench } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+
+export default function Layout() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const links = [{ to: '/dashboard', label: 'Overview', icon: LayoutDashboard }, { to: '/tickets', label: 'All tickets', icon: ClipboardList }, ...(user.role === 'employee' ? [{ to: '/tickets/new', label: 'Create ticket', icon: Plus }] : []), ...(user.role === 'agent' ? [{ to: '/assigned-tickets', label: 'Assigned to me', icon: Wrench }] : []), ...(user.role === 'admin' ? [{ to: '/users', label: 'User management', icon: Users }, { to: '/analytics', label: 'Analytics', icon: BarChart3 }] : []), { to: '/activity', label: 'Activity', icon: Activity }];
+  const signOut = async () => { await logout(); navigate('/login'); };
+  return <div className="app-shell"><aside className="sidebar"><div className="brand"><div className="brand-mark"><ShieldCheck size={21}/></div><span>resolve<span className="brand-dot">.</span></span></div><div className="workspace-label">WORKSPACE</div><nav className="nav-list">{links.map(item => <NavLink key={item.to} to={item.to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><item.icon size={18}/><span>{item.label}</span></NavLink>)}</nav><div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={17}/></div><strong>Need a hand?</strong><span>Keep your team moving with Resolve.</span></div><button className="profile-row" onClick={signOut}><div className="avatar">{user.name?.slice(0,1).toUpperCase()}</div><div className="profile-meta"><strong>{user.name}</strong><span>{user.role}</span></div><LogOut size={17}/></button></div></aside><main className="main-area"><header className="topbar"><div><span className="breadcrumb">Workspace</span><span className="crumb-separator">/</span><strong>Support Center</strong></div><div className="topbar-right"><span className="online-dot"/> All systems operational <div className="top-avatar">{user.name?.slice(0,1).toUpperCase()}</div></div></header><div className="page-content"><Outlet/></div></main></div>;
+}

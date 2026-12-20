@@ -1,0 +1,6 @@
+import { useEffect,useState } from 'react';
+import { Clock3 } from 'lucide-react';
+import api from '../services/api';
+
+export default function Activity(){const [items,setItems]=useState([]);const [error,setError]=useState('');useEffect(()=>{api.get('/activity').then(r=>setItems(r.data.data.activities)).catch(e=>setError(e.message||'Unable to load activity'))},[]);return <><div className="page-heading"><div><span className="eyebrow">WORKSPACE HISTORY</span><h1>Activity</h1><p>A record of recent changes across your tickets.</p></div></div>{error&&<div className="alert error">{error}</div>}<section className="content-card activity-page">{items.map(a=><div className="activity-item" key={a._id}><div className="activity-dot"><Clock3 size={14}/></div><div><strong>{a.description}</strong><span>{a.performedBy?.name||'System'} · {a.ticket?.ticketNumber||'Ticket'} · {new Date(a.createdAt).toLocaleString()}</span></div></div>)}{!items.length&&<div className="empty-state"><strong>No activity yet</strong><span>Ticket updates will appear here.</span></div>}</section></>;
+}

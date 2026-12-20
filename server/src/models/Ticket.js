@@ -1,0 +1,5 @@
+import mongoose from 'mongoose';
+
+const ticketSchema=new mongoose.Schema({ticketNumber:{type:String,unique:true,index:true},title:{type:String,required:true,trim:true,minlength:5,maxlength:120},description:{type:String,required:true,trim:true,minlength:15,maxlength:5000},category:{type:String,enum:['hardware','software','network','access','other'],default:'other'},priority:{type:String,enum:['low','medium','high','critical'],default:'medium'},status:{type:String,enum:['open','in_progress','resolved','closed'],default:'open'},createdBy:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},assignedTo:{type:mongoose.Schema.Types.ObjectId,ref:'User',default:null,index:true},resolution:{type:String,trim:true,maxlength:3000,default:''},resolvedAt:{type:Date,default:null},dueAt:{type:Date,default:null},isDeleted:{type:Boolean,default:false}},{timestamps:true});
+ticketSchema.index({status:1,priority:1});ticketSchema.index({title:'text',description:'text',ticketNumber:'text'});
+export default mongoose.model('Ticket',ticketSchema);

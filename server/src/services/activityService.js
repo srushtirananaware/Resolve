@@ -1,0 +1,2 @@
+import ActivityLog from '../models/ActivityLog.js';
+export async function logActivity(ticket,performedBy,action,description,oldValue='',newValue=''){return ActivityLog.create({ticket,performedBy,action,description,oldValue:String(oldValue??''),newValue:String(newValue??'')})}

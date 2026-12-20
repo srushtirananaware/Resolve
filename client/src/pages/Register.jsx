@@ -1,0 +1,11 @@
+import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+export default function Register() {
+  const { user, register } = useAuth(); const navigate = useNavigate();
+  const [form,setForm]=useState({name:'',email:'',password:'',department:''}); const [error,setError]=useState(''); const [busy,setBusy]=useState(false);
+  if(user) return <Navigate to="/dashboard" replace/>;
+  const submit=async e=>{e.preventDefault();setError('');setBusy(true);try{await register(form);navigate('/dashboard')}catch(err){setError(err.message||'Unable to create account')}finally{setBusy(false)}};
+  return <div className="auth-page"><div className="auth-decoration"><div className="auth-orb orb-one"/><div className="auth-orb orb-two"/><div className="auth-brand"><div className="brand-mark">R</div><span>resolve<span className="brand-dot">.</span></span></div><div className="auth-copy"><span className="eyebrow light">BETTER WORK STARTS HERE</span><h1>Get your team<br/>back on track.</h1><p>Bring every support request into one organized place.</p></div><div className="auth-footer">A better support experience starts here.</div></div><div className="auth-form-area"><form className="auth-form" onSubmit={submit}><span className="eyebrow">GET STARTED</span><h2>Create your account</h2><p className="muted">Join your team's Resolve workspace.</p>{error&&<div className="alert error">{error}</div>}<label>Full name<input required minLength="2" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Your name"/></label><label>Work email<input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@company.com"/></label><label>Department<input value={form.department} onChange={e=>setForm({...form,department:e.target.value})} placeholder="e.g. Engineering"/></label><label>Password<input required minLength="8" type="password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} placeholder="At least 8 characters"/></label><button className="btn btn-primary btn-full" disabled={busy}>{busy?'Creating account...':'Create account'}</button><p className="auth-switch">Already have an account? <Link to="/login">Sign in</Link></p></form></div></div>;
+}

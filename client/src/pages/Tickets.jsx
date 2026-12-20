@@ -1,0 +1,11 @@
+import { useEffect,useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Plus, Search, SlidersHorizontal } from 'lucide-react';
+import api from '../services/api';
+import { useAuth } from '../context/AuthContext';
+import TicketTable from '../components/TicketTable';
+
+export default function Tickets(){const {user}=useAuth();const [tickets,setTickets]=useState([]);const [loading,setLoading]=useState(true);const [error,setError]=useState('');const [search,setSearch]=useState('');const [status,setStatus]=useState('');const [priority,setPriority]=useState('');
+useEffect(()=>{setLoading(true);const params=new URLSearchParams();if(search)params.set('search',search);if(status)params.set('status',status);if(priority)params.set('priority',priority);params.set('limit','100');api.get(`/tickets?${params}`).then(r=>setTickets(r.data.data.tickets)).catch(e=>setError(e.message||'Unable to load tickets')).finally(()=>setLoading(false))},[search,status,priority]);
+return <><div className="page-heading"><div><span className="eyebrow">SUPPORT CENTER</span><h1>Tickets</h1><p>Track, manage and resolve support requests.</p></div>{user.role==='employee'&&<Link to="/tickets/new" className="btn btn-primary"><Plus size={17}/> New ticket</Link>}</div><section className="content-card"><div className="filter-bar"><div className="search-box"><Search size={17}/><input placeholder="Search tickets or ticket ID..." value={search} onChange={e=>setSearch(e.target.value)}/></div><div className="filter-select"><SlidersHorizontal size={16}/><select value={status} onChange={e=>setStatus(e.target.value)}><option value="">All statuses</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></div><select className="plain-select" value={priority} onChange={e=>setPriority(e.target.value)}><option value="">All priorities</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div>{error&&<div className="alert error">{error}</div>}{loading?<div className="loading-line">Loading tickets...</div>:<TicketTable tickets={tickets}/>}</section></>;
+}
